@@ -4,8 +4,16 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="よしのり（Yoshinori Miyata）のプロフィールサイト。川崎・武蔵小杉在住。" />
-    <link rel="icon" href="data:," />
+    <meta name="description" content="よしのり（Yoshinori Miyata）のプロフィールサイト。" />
+    <meta property="og:title" content="よしのり — Yoshinori Miyata" />
+    <meta property="og:description" content="よしのり（Yoshinori Miyata）のプロフィールサイト。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yoshinori-1050.net/" />
+    <meta property="og:image" content="https://yoshinori-1050.net/portrait.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://yoshinori-1050.net/portrait.jpg" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23fbf8f2'/%3E%3Ccircle%20cx='32'%20cy='32'%20r='23'%20fill='none'%20stroke='%237c2231'%20stroke-width='5.5'/%3E%3Cline%20x1='17.7'%20y1='36.6'%20x2='46.3'%20y2='27.4'%20stroke='%23dd7a26'%20stroke-width='5'%20stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='0'%20fill='%23fbf8f2'/%3E%3Ccircle%20cx='32'%20cy='32'%20r='23'%20fill='none'%20stroke='%237c2231'%20stroke-width='5.5'/%3E%3Cline%20x1='17.7'%20y1='36.6'%20x2='46.3'%20y2='27.4'%20stroke='%23dd7a26'%20stroke-width='5'%20stroke-linecap='round'/%3E%3C/svg%3E" />
     <title>よしのり — Yoshinori Miyata</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -157,7 +165,6 @@
       .handle:hover { border-color: var(--brand); color: var(--brand); }
       .handle .copy-hint { font-size: .74rem; color: var(--muted); }
       .handle.copied { border-color: var(--accent); color: var(--accent); }
-      .place { font-size: .9rem; color: var(--muted); }
       .lead { margin: 34px 0 0; font-size: 1.02rem; max-width: 34em; }
       .lead p { margin: 0 0 .9em; }
       .lead .motto {
@@ -237,8 +244,16 @@
         font-family: "Archivo", sans-serif; font-size: .76rem; font-weight: 600;
         letter-spacing: .24em; text-transform: uppercase; color: var(--muted);
       }
-      .fact dd { margin: 0; font-size: 1.02rem; font-weight: 500; }
+      .fact dd { margin: 0; font-size: 1.02rem; font-weight: 500; min-width: 0; }
       .fact dd .sub { color: var(--muted); font-size: .88rem; font-weight: 400; margin-left: .8em; }
+      .fact dd .mail-link {
+        overflow-wrap: anywhere;
+        text-decoration: underline;
+        text-decoration-color: color-mix(in srgb, var(--brand) 45%, transparent);
+        text-underline-offset: 3px;
+        transition: color .2s, text-decoration-color .2s;
+      }
+      .fact dd .mail-link:hover { color: var(--brand); text-decoration-color: var(--brand); }
 
       /* career */
       .career-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); }
@@ -279,8 +294,19 @@
         border-color: var(--brand); transform: translateY(-2px);
         box-shadow: 0 12px 28px rgba(22, 40, 63, .12);
       }
+      .link-card .link-text { min-width: 0; }
       .link-card .svc { font-weight: 700; font-size: 1.02rem; line-height: 1.4; }
-      .link-card .id { color: var(--muted); font-size: .86rem; line-height: 1.4; }
+      .link-card .id { color: var(--muted); font-size: .86rem; line-height: 1.4; overflow-wrap: anywhere; }
+      .link-card .app-icon {
+        flex: none; width: 48px; height: 48px; border-radius: 13px;
+        display: grid; place-items: center; color: #fff;
+        box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .07), 0 5px 12px rgba(22, 40, 63, .16);
+      }
+      .link-card .app-icon svg { width: 28px; height: 28px; display: block; }
+      .app-icon.icon-instagram { background: linear-gradient(45deg, #f9ce34 0%, #ee2a7b 52%, #6228d7 100%); }
+      .app-icon.icon-threads, .app-icon.icon-x, .app-icon.icon-tiktok, .app-icon.icon-bereal { background: #111; }
+      .app-icon.icon-facebook { background: #1877f2; }
+      .app-icon.icon-bereal svg { width: 40px; }
       .link-card .arrow {
         margin-left: auto; flex: none; width: 38px; height: 38px; border-radius: 50%;
         border: 1px solid var(--line); display: grid; place-items: center;
@@ -324,7 +350,6 @@
         .handle-row { margin-top: 18px; gap: 8px; }
         .handle { padding: 6px 12px; font-size: .8rem; flex-wrap: wrap; row-gap: 0; }
         .handle .copy-hint { font-size: .68rem; }
-        .place { font-size: .8rem; }
         .lead { margin-top: 0; font-size: .96rem; }
         .gallery { width: 100%; }
         .gallery .slash { left: -14px; width: 48px; height: 12px; }
@@ -333,6 +358,10 @@
         .gallery-main::before { border-radius: 90px 90px 10px 10px; }
         .slide-toggle { right: 8px; bottom: 8px; width: 30px; height: 30px; font-size: .6rem; }
         .career-grid, .links { grid-template-columns: 1fr; }
+        .link-card { padding: 16px 18px; gap: 14px; }
+        .link-card .app-icon { width: 44px; height: 44px; border-radius: 12px; }
+        .link-card .app-icon svg { width: 26px; height: 26px; }
+        .link-card .app-icon.icon-bereal svg { width: 37px; }
         .fact { grid-template-columns: 118px 1fr; gap: 10px; }
         nav { gap: 0; }
         nav a { padding: 10px 6px; font-size: .8rem; }
@@ -364,7 +393,6 @@
               <button class="handle" id="copyHandle" type="button" aria-live="polite">
                 <span>@yoshinori.0010</span><span class="copy-hint" id="copyHint">タップでコピー</span>
               </button>
-              <span class="place">川崎・武蔵小杉在住</span>
             </div>
           </div>
           <div class="lead">
@@ -413,6 +441,10 @@
             <div class="fact">
               <dt>Work</dt>
               <dd>電気工事<span class="sub">都内の電気工事会社</span></dd>
+            </div>
+            <div class="fact">
+              <dt>Mail</dt>
+              <dd><a class="mail-link" href="mailto:miya@yoshinori-1050.net">miya@yoshinori-1050.net</a></dd>
             </div>
           </dl>
         </div>
@@ -468,27 +500,69 @@
         </div>
         <div class="links">
           <a class="link-card" href="https://instagram.com/yoshinori.0010" target="_blank" rel="noopener">
-            <span><span class="svc">Instagram</span><br /><span class="id">@yoshinori.0010</span></span>
+            <span class="app-icon icon-instagram" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" />
+                <circle cx="12" cy="12" r="4.1" />
+                <circle cx="17.3" cy="6.7" r="1.15" fill="currentColor" stroke="none" />
+              </svg>
+            </span>
+            <span class="link-text"><span class="svc">Instagram</span><br /><span class="id">@yoshinori.0010</span></span>
             <span class="arrow" aria-hidden="true">↗</span>
           </a>
           <a class="link-card" href="https://threads.net/yoshinori.0010" target="_blank" rel="noopener">
-            <span><span class="svc">Threads</span><br /><span class="id">@yoshinori.0010</span></span>
+            <span class="app-icon icon-threads" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16.4 5.6c2 1.3 3.1 3.4 3.1 6 0 3.9-2.9 6.7-6.8 6.7-4.2 0-7.2-3.1-7.2-7.1 0-4 2.9-6.9 7-6.9 2.1 0 3.9.9 5 2.4" />
+                <path d="M15.2 8.9c-.7-.8-1.6-1.2-2.7-1.2-2 0-3.4 1.6-3.4 3.6 0 1.9 1.3 3.2 3 3.2 1.1 0 2-.6 2.6-1.5l.3 1.1c.2.6.7 1 1.4 1 1 0 1.6-.9 1.6-2.1 0-2.7-1.3-5-3.2-6.4" />
+                <path d="M5.9 18.6c1.9 1.3 4.3 1.8 6.9 1.3" />
+              </svg>
+            </span>
+            <span class="link-text"><span class="svc">Threads</span><br /><span class="id">@yoshinori.0010</span></span>
             <span class="arrow" aria-hidden="true">↗</span>
           </a>
           <a class="link-card" href="https://facebook.com/yoshinori.0010" target="_blank" rel="noopener">
-            <span><span class="svc">Facebook</span><br /><span class="id">yoshinori.0010</span></span>
+            <span class="app-icon icon-facebook" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M13.6 21.5v-7.2h2.4l.4-2.9h-2.8V9.5c0-.8.3-1.4 1.5-1.4h1.4V5.5c-.3 0-1.1-.1-2.1-.1-2.2 0-3.7 1.3-3.7 3.8v2.2H8.2v2.9h2.5v7.2h2.9Z" />
+              </svg>
+            </span>
+            <span class="link-text"><span class="svc">Facebook</span><br /><span class="id">yoshinori.0010</span></span>
             <span class="arrow" aria-hidden="true">↗</span>
           </a>
           <a class="link-card" href="https://twitter.com/yoshinori0010" target="_blank" rel="noopener">
-            <span><span class="svc">X（Twitter）</span><br /><span class="id">@yoshinori0010</span></span>
+            <span class="app-icon icon-x" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L2 3h6.4l4.4 5.9L17.8 3Zm-1.1 16.1h1.7L7.5 4.8H5.7l11 14.3Z" />
+              </svg>
+            </span>
+            <span class="link-text"><span class="svc">X（Twitter）</span><br /><span class="id">@yoshinori0010</span></span>
             <span class="arrow" aria-hidden="true">↗</span>
           </a>
           <a class="link-card" href="https://tiktok.com/@yoshinori.0010" target="_blank" rel="noopener">
-            <span><span class="svc">TikTok</span><br /><span class="id">@yoshinori.0010</span></span>
+            <span class="app-icon icon-tiktok" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <g stroke="#25f4ee" stroke-width="2.3" transform="translate(-.7 .5)">
+                  <path d="M14.2 4v10.8" /><path d="M14.2 4c.4 2.3 1.9 3.8 4.3 4.1" /><circle cx="10.2" cy="17.6" r="3.9" />
+                </g>
+                <g stroke="#fe2c55" stroke-width="2.3" transform="translate(.7 -.4)">
+                  <path d="M14.2 4v10.8" /><path d="M14.2 4c.4 2.3 1.9 3.8 4.3 4.1" /><circle cx="10.2" cy="17.6" r="3.9" />
+                </g>
+                <g stroke="#fff" stroke-width="2.3">
+                  <path d="M14.2 4v10.8" /><path d="M14.2 4c.4 2.3 1.9 3.8 4.3 4.1" /><circle cx="10.2" cy="17.6" r="3.9" />
+                </g>
+              </svg>
+            </span>
+            <span class="link-text"><span class="svc">TikTok</span><br /><span class="id">@yoshinori.0010</span></span>
             <span class="arrow" aria-hidden="true">↗</span>
           </a>
           <a class="link-card" href="https://bere.al/yoshinori.0010" target="_blank" rel="noopener">
-            <span><span class="svc">BeReal.</span><br /><span class="id">yoshinori.0010</span></span>
+            <span class="app-icon icon-bereal" aria-hidden="true">
+              <svg viewBox="0 0 48 24">
+                <text x="24" y="15.5" text-anchor="middle" textLength="40" lengthAdjust="spacingAndGlyphs" fill="currentColor" font-family="Archivo, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="-.4">BeReal.</text>
+              </svg>
+            </span>
+            <span class="link-text"><span class="svc">BeReal.</span><br /><span class="id">yoshinori.0010</span></span>
             <span class="arrow" aria-hidden="true">↗</span>
           </a>
         </div>
