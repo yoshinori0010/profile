@@ -155,11 +155,13 @@
       body.page-links .bottom-nav-wrap,
       body.page-career .bottom-nav-wrap,
       body.page-greeting .bottom-nav-wrap,
+      body.page-overview .bottom-nav-wrap,
       body.page-history .bottom-nav-wrap,
       body.page-policy .bottom-nav-wrap { display: block; }
       body.page-links .top-nav-wrap,
       body.page-career .top-nav-wrap,
       body.page-greeting .top-nav-wrap,
+      body.page-overview .top-nav-wrap,
       body.page-history .top-nav-wrap,
       body.page-policy .top-nav-wrap { display: none; }
       .menu-panel {
@@ -502,6 +504,208 @@
         font-size: 1.08rem; font-weight: 700;
       }
 
+      /* company-overview-like page （会社概要みたいなやつ) */
+      #overview { display: none; }
+      body.page-overview .hero,
+      body.page-overview #profile,
+      body.page-overview #top-sns { display: none; }
+      body.page-overview #overview {
+        display: block;
+        padding-top: clamp(40px, 7vw, 72px);
+      }
+      body.page-overview .back-link { display: inline-flex; }
+      .overview-card {
+        max-width: 760px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        padding: clamp(24px, 5vw, 40px) clamp(22px, 5vw, 44px); box-shadow: var(--shadow);
+      }
+      .overview-lead { margin: 0 0 24px; color: var(--muted); }
+      .overview-lead strong { color: var(--ink); }
+      .overview-table { margin: 0; border-top: 1px solid var(--line); }
+      .overview-row {
+        display: grid; grid-template-columns: 180px 1fr;
+        border-bottom: 1px solid var(--line); align-items: stretch;
+      }
+      .overview-row dt {
+        background: var(--chip); padding: 16px 18px;
+        font-weight: 700; letter-spacing: .06em; line-height: 1.6;
+      }
+      .overview-row dt .en {
+        display: block; font-family: "Archivo", sans-serif; font-size: .68rem; font-weight: 600;
+        letter-spacing: .22em; text-transform: uppercase; color: var(--accent);
+      }
+      .overview-row dd {
+        margin: 0; padding: 16px 20px; font-weight: 500; min-width: 0; line-height: 1.7;
+      }
+      .overview-row dd .sub { display: block; color: var(--muted); font-size: .9rem; font-weight: 400; }
+      .overview-row dd a {
+        overflow-wrap: anywhere;
+        text-decoration: underline;
+        text-decoration-color: color-mix(in srgb, var(--brand) 45%, transparent);
+        text-underline-offset: 3px;
+        transition: color .2s, text-decoration-color .2s;
+      }
+      .overview-row dd a:hover { color: var(--brand); text-decoration-color: var(--brand); }
+      .overview-note {
+        margin: 26px 0 0; padding: 16px 18px; border-radius: 12px;
+        background: var(--chip); color: var(--muted); font-size: .94rem;
+      }
+      .overview-note strong { color: var(--brand); }
+      .overview-note a {
+        color: var(--ink); text-decoration: underline;
+        text-decoration-color: color-mix(in srgb, var(--brand) 45%, transparent);
+        text-underline-offset: 3px; transition: color .2s, text-decoration-color .2s;
+      }
+      .overview-note a:hover { color: var(--brand); text-decoration-color: var(--brand); }
+      @media (max-width: 640px) {
+        #overview .sec-head { flex-wrap: wrap; row-gap: 6px; }
+        #overview h2 {
+          white-space: nowrap; letter-spacing: .03em;
+          font-size: clamp(1.55rem, 7.2vw, 2.3rem);
+        }
+        .overview-row { grid-template-columns: 118px 1fr; }
+        .overview-row dt { padding: 14px 12px; }
+        .overview-row dd { padding: 14px; }
+      }
+
+      /* recruit page (採用情報みたいなやつ) */
+      #recruit { display: none; }
+      body.page-recruit .hero,
+      body.page-recruit #profile,
+      body.page-recruit #top-sns { display: none; }
+      body.page-recruit #recruit {
+        display: block;
+        padding-top: clamp(40px, 7vw, 72px);
+      }
+      body.page-recruit .back-link { display: inline-flex; }
+      body.page-recruit .bottom-nav-wrap { display: block; }
+      body.page-recruit .top-nav-wrap { display: none; }
+      .recruit-card {
+        max-width: 760px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        padding: clamp(24px, 5vw, 40px) clamp(22px, 5vw, 44px); box-shadow: var(--shadow);
+      }
+      .recruit-lead { margin: 0 0 24px; color: var(--muted); }
+      .recruit-lead strong { color: var(--ink); }
+      .recruit-message {
+        background: var(--chip); border-radius: 14px;
+        padding: clamp(20px, 4vw, 30px); margin-bottom: 34px;
+      }
+      .recruit-message .catch {
+        margin: 0; font-family: "Shippori Mincho B1", serif;
+        font-size: clamp(1.35rem, 4.5vw, 1.8rem); font-weight: 700;
+        letter-spacing: .06em; line-height: 1.6; color: var(--brand-deep);
+      }
+      .recruit-message p { margin: .6em 0 0; color: var(--muted); font-size: .96rem; }
+      .recruit-card h3 {
+        font-size: 1rem; font-weight: 700; letter-spacing: .14em; margin: 34px 0 14px;
+        display: flex; align-items: center; gap: 12px;
+      }
+      .recruit-card h3::before {
+        content: ""; width: 26px; height: 9px; background: var(--brand);
+        clip-path: polygon(0 100%, 100% 0, 100% 40%, 16% 100%);
+      }
+      .recruit-jobs { list-style: none; margin: 0; padding: 0; }
+      .recruit-jobs li {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px 20px;
+        padding: 16px 0; border-top: 1px solid var(--line);
+      }
+      .recruit-jobs .job-name { font-weight: 700; font-size: 1.02rem; line-height: 1.55; }
+      .recruit-jobs .job-desc { display: block; color: var(--muted); font-size: .9rem; font-weight: 400; }
+      .recruit-jobs .job-status {
+        flex: none; padding: .25em .9em; border: 1px solid var(--muted); border-radius: 999px;
+        font-size: .82rem; font-weight: 700; letter-spacing: .08em; color: var(--muted); white-space: nowrap;
+      }
+      .recruit-jobs .job-status.is-maybe { border-color: var(--accent); color: var(--accent); }
+      .recruit-jobs .job-status.is-sometimes { border-color: var(--special); color: var(--special); }
+      .recruit-table { margin: 0; border-top: 1px solid var(--line); }
+      .recruit-row {
+        display: grid; grid-template-columns: 180px 1fr;
+        border-bottom: 1px solid var(--line); align-items: stretch;
+      }
+      .recruit-row dt {
+        background: var(--chip); padding: 16px 18px;
+        font-weight: 700; letter-spacing: .06em; line-height: 1.6;
+      }
+      .recruit-row dt .en {
+        display: block; font-family: "Archivo", sans-serif; font-size: .68rem; font-weight: 600;
+        letter-spacing: .22em; text-transform: uppercase; color: var(--accent);
+      }
+      .recruit-row dd {
+        margin: 0; padding: 16px 20px; font-weight: 500; min-width: 0; line-height: 1.7;
+      }
+      .recruit-row dd .sub { display: block; color: var(--muted); font-size: .9rem; font-weight: 400; }
+      .recruit-row dd a {
+        overflow-wrap: anywhere;
+        text-decoration: underline;
+        text-decoration-color: color-mix(in srgb, var(--brand) 45%, transparent);
+        text-underline-offset: 3px;
+        transition: color .2s, text-decoration-color .2s;
+      }
+      .recruit-row dd a:hover { color: var(--brand); text-decoration-color: var(--brand); }
+      .recruit-steps {
+        list-style: none; margin: 0; padding: 0;
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+      }
+      .recruit-steps li {
+        position: relative; background: var(--chip); border-radius: 12px;
+        padding: 14px 14px 12px; font-size: .92rem; font-weight: 700; line-height: 1.55;
+      }
+      .recruit-steps li .step-no {
+        display: block; font-family: "Archivo", sans-serif; font-size: .68rem; font-weight: 600;
+        letter-spacing: .2em; color: var(--accent); margin-bottom: 4px;
+      }
+      .recruit-steps li .step-sub { display: block; color: var(--muted); font-size: .82rem; font-weight: 400; margin-top: 2px; }
+      .recruit-steps li:not(:last-child)::after {
+        content: "›"; position: absolute; right: -11px; top: 50%; transform: translateY(-50%);
+        color: var(--muted); font-size: 1.1rem; z-index: 1;
+      }
+      .recruit-voice {
+        margin: 0; background: var(--chip); border-radius: 14px;
+        padding: clamp(20px, 4vw, 28px);
+      }
+      .recruit-voice blockquote {
+        margin: 0; font-family: "Shippori Mincho B1", serif;
+        font-size: clamp(1.1rem, 3.6vw, 1.3rem); font-weight: 600; line-height: 1.8;
+      }
+      .recruit-voice figcaption { margin-top: 12px; font-weight: 700; }
+      .recruit-voice figcaption .sub { color: var(--muted); font-size: .88rem; font-weight: 400; margin-left: .8em; }
+      .recruit-faq { margin: 0; }
+      .recruit-faq .faq-item { padding: 16px 0; border-top: 1px solid var(--line); }
+      .recruit-faq dt { font-weight: 700; line-height: 1.7; }
+      .recruit-faq dt .q { color: var(--accent); font-family: "Archivo", sans-serif; margin-right: .6em; }
+      .recruit-faq dd { margin: 4px 0 0; color: var(--muted); line-height: 1.8; }
+      .recruit-faq dd .a { color: var(--brand); font-family: "Archivo", sans-serif; font-weight: 600; margin-right: .6em; }
+      .recruit-note {
+        margin: 26px 0 0; padding: 16px 18px; border-radius: 12px;
+        background: var(--chip); color: var(--muted); font-size: .94rem;
+      }
+      .recruit-note strong { color: var(--brand); }
+      .recruit-cta { margin-top: 28px; text-align: center; }
+      .recruit-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 52px; padding: 12px 34px; border-radius: 999px;
+        background: var(--brand); border: 1px solid var(--brand); color: var(--bg);
+        font-weight: 700; font-size: 1rem; text-decoration: none;
+        transition: background .2s, border-color .2s;
+      }
+      .recruit-btn:hover { background: var(--brand-deep); border-color: var(--brand-deep); }
+      .recruit-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+      .recruit-cta .cta-sub { display: block; margin-top: 10px; color: var(--muted); font-size: .88rem; }
+      @media (max-width: 640px) {
+        #recruit .sec-head { flex-wrap: wrap; row-gap: 6px; }
+        #recruit h2 {
+          white-space: nowrap; letter-spacing: .03em;
+          font-size: clamp(1.55rem, 7.2vw, 2.3rem);
+        }
+        .recruit-row { grid-template-columns: 118px 1fr; }
+        .recruit-row dt { padding: 14px 12px; }
+        .recruit-row dd { padding: 14px; }
+        .recruit-steps { grid-template-columns: 1fr 1fr; }
+        .recruit-steps li:nth-child(2)::after { display: none; }
+        .recruit-jobs li { flex-wrap: wrap; }
+      }
+
       /* sitemap page */
       #sitemap { display: none; }
       body.page-sitemap .hero,
@@ -804,6 +1008,8 @@
           <a href="#profile" data-nav="profile"><span>プロフィール</span><span class="nav-en" aria-hidden="true">Profile</span></a>
           <a href="#career" data-nav="career"><span>経歴</span><span class="nav-en" aria-hidden="true">Career</span></a>
           <a href="#greeting" data-nav="greeting"><span>ご挨拶</span><span class="nav-en" aria-hidden="true">Greeting</span></a>
+          <a href="#overview" data-nav="overview"><span>会社概要</span><span class="nav-en" aria-hidden="true">Overview</span></a>
+          <a href="#recruit" data-nav="recruit"><span>採用情報</span><span class="nav-en" aria-hidden="true">Recruit</span></a>
           <a href="#history" data-nav="history"><span>サイト更新履歴</span><span class="nav-en" aria-hidden="true">History</span></a>
           <a href="#links" data-nav="links"><span>リンク</span><span class="nav-en" aria-hidden="true">Links</span></a>
         </nav>
@@ -824,7 +1030,7 @@
             </div>
           </div>
           <div class="lead">
-            <p>川崎に住んでる、まぁいわゆる一般人のWebサイト。重要なことは書いてない、貴重な個人サイトです。</p>
+            <p>川崎に住んでる、まぁいわゆる一般人のWebサイト。重要なことは書いてない、様子のおかしい貴重な個人サイトです。</p>
             <p class="motto">一度きりの人生、楽しまなきゃ損だよなってことで、<br />いろいろ人生経験中。</p>
           </div>
           <div class="gallery" id="slideshow" role="region" aria-roledescription="カルーセル" aria-label="よしのりの写真">
@@ -983,6 +1189,8 @@
           <a href="#profile" data-nav="profile" class="active" aria-current="page"><span>プロフィール</span><span class="nav-en" aria-hidden="true">Profile</span></a>
           <a href="#career" data-nav="career"><span>経歴</span><span class="nav-en" aria-hidden="true">Career</span></a>
           <a href="#greeting" data-nav="greeting"><span>ご挨拶</span><span class="nav-en" aria-hidden="true">Greeting</span></a>
+          <a href="#overview" data-nav="overview"><span>会社概要</span><span class="nav-en" aria-hidden="true">Overview</span></a>
+          <a href="#recruit" data-nav="recruit"><span>採用情報</span><span class="nav-en" aria-hidden="true">Recruit</span></a>
           <a href="#history" data-nav="history"><span>サイト更新履歴</span><span class="nav-en" aria-hidden="true">History</span></a>
           <a href="#links" data-nav="links"><span>リンク</span><span class="nav-en" aria-hidden="true">Links</span></a>
         </div>
@@ -1154,6 +1362,176 @@
         </div>
       </section>
 
+      <section id="overview" class="wrap reveal">
+        <a class="back-link" href="#top"><span aria-hidden="true">←</span>トップへ戻る</a>
+        <div class="sec-head">
+          <span class="en">Overview</span>
+          <h2>会社概要みたいなやつ</h2>
+          <span class="rule" aria-hidden="true"></span>
+        </div>
+        <div class="overview-card">
+          <p class="overview-lead">会社じゃないんですけど、<strong>会社概要みたいなやつ</strong>です。<br />個人なので、適当です。プロフィールとだいたい同じです。</p>
+          <dl class="overview-table">
+            <div class="overview-row">
+              <dt><span class="en">Name</span>名称</dt>
+              <dd>よしのり（Yoshinori Miyata）<span class="sub">会社じゃありません。個人です。</span></dd>
+            </div>
+            <div class="overview-row">
+              <dt><span class="en">Owner</span>代表者</dt>
+              <dd>よしのり<span class="sub">代表も社員も、本人だけです。</span></dd>
+            </div>
+            <div class="overview-row">
+              <dt><span class="en">Location</span>所在地</dt>
+              <dd>川崎市<span class="sub">詳しい場所は、秘密です。</span></dd>
+            </div>
+            <div class="overview-row">
+              <dt><span class="en">Founded</span>設立</dt>
+              <dd>2005年10月29日<span class="sub">生まれた日です。設立というか、誕生です。</span></dd>
+            </div>
+            <div class="overview-row">
+              <dt><span class="en">Capital</span>資本金</dt>
+              <dd>秘密<span class="sub">たぶん、そんなにありません。</span></dd>
+            </div>
+            <div class="overview-row">
+              <dt><span class="en">Employees</span>従業員数</dt>
+              <dd>1名<span class="sub">本人だけです。</span></dd>
+            </div>
+            <div class="overview-row">
+              <dt><span class="en">Business</span>事業内容</dt>
+              <dd>謎です</dd>
+            </div>
+            <div class="overview-row">
+              <dt><span class="en">Contact</span>連絡先</dt>
+              <dd><a href="mailto:miya@yoshinori-1050.net">miya@yoshinori-1050.net</a><span class="sub">何かあったら、メールください。</span></dd>
+            </div>
+            <div class="overview-row">
+              <dt><span class="en">Website</span>サイト</dt>
+              <dd>yoshinori-1050.net<span class="sub">今見てるやつです。</span></dd>
+            </div>
+          </dl>
+
+          <p class="overview-note"><strong>※注意</strong>　会社じゃないので、登記とかはしてません。用事があったら、<a href="mailto:miya@yoshinori-1050.net">メール</a>ください。</p>
+        </div>
+      </section>
+
+      <section id="recruit" class="wrap reveal">
+        <a class="back-link" href="#top"><span aria-hidden="true">←</span>トップへ戻る</a>
+        <div class="sec-head">
+          <span class="en">Recruit</span>
+          <h2>採用情報みたいなやつ</h2>
+          <span class="rule" aria-hidden="true"></span>
+        </div>
+        <div class="recruit-card">
+          <p class="recruit-lead">採用情報みたいなやつです。<br />募集してるのは、<strong>ドライブの同乗者</strong>です。運転手、大歓迎です。</p>
+
+          <div class="recruit-message">
+            <p class="catch">助手席、空いてます。</p>
+            <p>運転してくれたら、もっと嬉しいです。車はハイエースですけど、乗り心地は悪いです。荷台にはベッドもあります。それでもよかったら、行き先はその時の気分で、美味しいもの食べたり、温泉に寄ったり、そんな感じです。</p>
+          </div>
+
+          <h3>募集職種</h3>
+          <ul class="recruit-jobs">
+            <li>
+              <span class="job-name">ドライブの同乗者（運転手大歓迎）<span class="job-desc">運転してくれる人も、助手席に乗ってくれる人も、どっちも大歓迎です。</span></span>
+              <span class="job-status is-maybe">大歓迎</span>
+            </li>
+            <li>
+              <span class="job-name">助手席担当<span class="job-desc">景色を見たり、音楽をかけたり。たまに寝ても大丈夫です。</span></span>
+              <span class="job-status is-sometimes">募集中</span>
+            </li>
+            <li>
+              <span class="job-name">行き先を決める人<span class="job-desc">「どこ行く？」に答えられる人です。これが一番大事かもしれません。</span></span>
+              <span class="job-status is-maybe">大歓迎</span>
+            </li>
+          </ul>
+
+          <h3>募集要項</h3>
+          <dl class="recruit-table">
+            <div class="recruit-row">
+              <dt><span class="en">Position</span>職種</dt>
+              <dd>ドライブの同乗者（運転手大歓迎）<span class="sub">運転してくれる人大歓迎です。助手席だけでも大丈夫です。</span></dd>
+            </div>
+            <div class="recruit-row">
+              <dt><span class="en">Openings</span>募集人数</dt>
+              <dd>嫁になってくれる人1名 又は 愉快な仲間達4名<span class="sub">バンで5人乗りなので、本人のほかに4名まで乗れます。</span></dd>
+            </div>
+            <div class="recruit-row">
+              <dt><span class="en">Type</span>雇用形態</dt>
+              <dd>雇用じゃありません<span class="sub">一緒にドライブするだけです。</span></dd>
+            </div>
+            <div class="recruit-row">
+              <dt><span class="en">Location</span>勤務地</dt>
+              <dd>川崎市発<span class="sub">集合場所は、その時に決めます。</span></dd>
+            </div>
+            <div class="recruit-row">
+              <dt><span class="en">Salary</span>給与</dt>
+              <dd>なし<span class="sub">給与はありません。楽しさはあります。</span></dd>
+            </div>
+            <div class="recruit-row">
+              <dt><span class="en">Hours</span>勤務時間</dt>
+              <dd>気が向いた時<span class="sub">だいたい、昼間です。</span></dd>
+            </div>
+            <div class="recruit-row">
+              <dt><span class="en">Holidays</span>休日</dt>
+              <dd>いつでも<span class="sub">疲れたら、休憩します。</span></dd>
+            </div>
+            <div class="recruit-row">
+              <dt><span class="en">Benefits</span>待遇・福利厚生</dt>
+              <dd>音楽と景色<span class="sub">好きな曲、かけても大丈夫です。</span></dd>
+            </div>
+            <div class="recruit-row">
+              <dt><span class="en">Qualifications</span>応募資格</dt>
+              <dd>ドライブが好きな人<span class="sub">運転する人は、普通自動車免許があると助かります。助手席だけなら、免許はいりません。</span></dd>
+            </div>
+            <div class="recruit-row">
+              <dt><span class="en">Apply</span>応募方法</dt>
+              <dd><a href="mailto:miya@yoshinori-1050.net?subject=%E3%83%89%E3%83%A9%E3%82%A4%E3%83%96%E3%81%AE%E5%90%8C%E4%B9%97%E8%80%85%E3%81%AE%E4%BB%B6%E3%81%A7%E3%81%99">メール</a>ください<span class="sub">行きたい場所があったら、一緒に教えてください。</span></dd>
+            </div>
+          </dl>
+
+          <h3>選考フロー</h3>
+          <ol class="recruit-steps">
+            <li><span class="step-no">STEP 1</span>応募する<span class="step-sub">メールください</span></li>
+            <li><span class="step-no">STEP 2</span>行き先相談<span class="step-sub">どこ行くか決めます</span></li>
+            <li><span class="step-no">STEP 3</span>日程調整<span class="step-sub">気が向いた日に</span></li>
+            <li><span class="step-no">STEP 4</span>出発<span class="step-sub">安全運転で行きましょう</span></li>
+          </ol>
+
+          <h3>先輩同乗者の声</h3>
+          <figure class="recruit-voice">
+            <blockquote>「一人で運転するのも楽しいですけど、誰かいたらもっと楽しいと思います。」</blockquote>
+            <figcaption>よしのり<span class="sub">本人です。先輩同乗者は、まだいません。</span></figcaption>
+          </figure>
+
+          <h3>よくある質問</h3>
+          <dl class="recruit-faq">
+            <div class="faq-item">
+              <dt><span class="q" aria-hidden="true">Q.</span>運転できなくても大丈夫ですか？</dt>
+              <dd><span class="a" aria-hidden="true">A.</span>大丈夫です。助手席で景色を見ててください。運転手も大歓迎ですけど。</dd>
+            </div>
+            <div class="faq-item">
+              <dt><span class="q" aria-hidden="true">Q.</span>免許は必要ですか？</dt>
+              <dd><span class="a" aria-hidden="true">A.</span>運転するなら必要です。乗るだけなら、いりません。</dd>
+            </div>
+            <div class="faq-item">
+              <dt><span class="q" aria-hidden="true">Q.</span>どこに行くんですか？</dt>
+              <dd><span class="a" aria-hidden="true">A.</span>その時の気分です。行きたい場所があったら、教えてください。</dd>
+            </div>
+            <div class="faq-item">
+              <dt><span class="q" aria-hidden="true">Q.</span>履歴書は必要ですか？</dt>
+              <dd><span class="a" aria-hidden="true">A.</span>いりません。送られても困ります。</dd>
+            </div>
+          </dl>
+
+          <p class="recruit-note"><strong>※注意</strong>　仕事の募集じゃありません。ドライブの同乗者の募集みたいなやつです。用事があったら、メールください。普通に返事します。</p>
+
+          <div class="recruit-cta">
+            <a class="recruit-btn" href="mailto:miya@yoshinori-1050.net?subject=%E3%83%89%E3%83%A9%E3%82%A4%E3%83%96%E3%81%AE%E5%90%8C%E4%B9%97%E8%80%85%E3%81%AE%E4%BB%B6%E3%81%A7%E3%81%99">応募する（メール）</a>
+            <span class="cta-sub">運転手、大歓迎です。助手席だけでも大丈夫です。</span>
+          </div>
+        </div>
+      </section>
+
       <section id="history" class="wrap reveal">
         <a class="back-link" href="#top"><span aria-hidden="true">←</span>トップへ戻る</a>
         <div class="sec-head">
@@ -1262,6 +1640,26 @@
               </a>
             </li>
             <li>
+              <a class="sitemap-link" href="#overview">
+                <span>
+                  <span class="sitemap-en">Overview</span>
+                  <span class="sitemap-name">会社概要みたいなやつ</span>
+                  <span class="sitemap-desc">会社じゃないけど、みたいなやつです。</span>
+                </span>
+                <span class="sitemap-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a class="sitemap-link" href="#recruit">
+                <span>
+                  <span class="sitemap-en">Recruit</span>
+                  <span class="sitemap-name">採用情報みたいなやつ</span>
+                  <span class="sitemap-desc">ドライブの同乗者、募集中みたいなやつです。運転手大歓迎。</span>
+                </span>
+                <span class="sitemap-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
               <a class="sitemap-link" href="#history">
                 <span>
                   <span class="sitemap-en">History</span>
@@ -1355,6 +1753,8 @@
           <a href="#profile" data-nav="profile" class="active" aria-current="page"><span>プロフィール</span><span class="nav-en" aria-hidden="true">Profile</span></a>
           <a href="#career" data-nav="career"><span>経歴</span><span class="nav-en" aria-hidden="true">Career</span></a>
           <a href="#greeting" data-nav="greeting"><span>ご挨拶</span><span class="nav-en" aria-hidden="true">Greeting</span></a>
+          <a href="#overview" data-nav="overview"><span>会社概要</span><span class="nav-en" aria-hidden="true">Overview</span></a>
+          <a href="#recruit" data-nav="recruit"><span>採用情報</span><span class="nav-en" aria-hidden="true">Recruit</span></a>
           <a href="#history" data-nav="history"><span>サイト更新履歴</span><span class="nav-en" aria-hidden="true">History</span></a>
           <a href="#links" data-nav="links"><span>リンク</span><span class="nav-en" aria-hidden="true">Links</span></a>
         </div>
@@ -1412,22 +1812,26 @@
           var onLinks = location.hash === "#links";
           var onCareer = location.hash === "#career";
           var onGreeting = location.hash === "#greeting";
+          var onOverview = location.hash === "#overview";
+          var onRecruit = location.hash === "#recruit";
           var onHistory = location.hash === "#history";
           // Privacy, terms and contact share one page (#policy); the old
           // #privacy / #terms / #contact hashes land on that same page too.
           var onPolicy = location.hash === "#policy" || location.hash === "#privacy" || location.hash === "#terms" || location.hash === "#contact";
           var onSitemap = location.hash === "#sitemap";
           // #404 shows the not-found page directly; any unknown hash lands there too.
-          var knownHashes = ["", "#top", "#profile", "#career", "#greeting", "#history", "#links", "#policy", "#privacy", "#terms", "#contact", "#sitemap", "#404"];
+          var knownHashes = ["", "#top", "#profile", "#career", "#greeting", "#overview", "#recruit", "#history", "#links", "#policy", "#privacy", "#terms", "#contact", "#sitemap", "#404"];
           var on404 = location.hash === "#404" || knownHashes.indexOf(location.hash) === -1;
           document.body.classList.toggle("page-links", onLinks);
           document.body.classList.toggle("page-career", onCareer);
           document.body.classList.toggle("page-greeting", onGreeting);
+          document.body.classList.toggle("page-overview", onOverview);
+          document.body.classList.toggle("page-recruit", onRecruit);
           document.body.classList.toggle("page-history", onHistory);
           document.body.classList.toggle("page-policy", onPolicy);
           document.body.classList.toggle("page-sitemap", onSitemap);
           document.body.classList.toggle("page-404", on404);
-          var current = onLinks ? "links" : onCareer ? "career" : onGreeting ? "greeting" : onHistory ? "history" : onPolicy ? "policy" : onSitemap ? "sitemap" : on404 ? "404" : "profile";
+          var current = onLinks ? "links" : onCareer ? "career" : onGreeting ? "greeting" : onOverview ? "overview" : onRecruit ? "recruit" : onHistory ? "history" : onPolicy ? "policy" : onSitemap ? "sitemap" : on404 ? "404" : "profile";
           document.querySelectorAll("a[data-nav]").forEach(function (a) {
             var isCurrent = a.getAttribute("data-nav") === current;
             a.classList.toggle("active", isCurrent);
@@ -1435,8 +1839,8 @@
             else a.removeAttribute("aria-current");
           });
           setMenu(false);
-          document.title = onLinks ? "SNSリンク — よしのり" : onCareer ? "経歴 — よしのり" : onGreeting ? "ご挨拶 — よしのり" : onHistory ? "サイト更新履歴 — よしのり" : onPolicy ? "プライバシーポリシー・利用規約・お問い合わせ — よしのり" : onSitemap ? "サイトマップ — よしのり" : on404 ? "404 — よしのり" : baseTitle;
-          if (onLinks || onCareer || onGreeting || onHistory || onPolicy || onSitemap || on404) {
+          document.title = onLinks ? "SNSリンク — よしのり" : onCareer ? "経歴 — よしのり" : onGreeting ? "ご挨拶 — よしのり" : onOverview ? "会社概要 — よしのり" : onRecruit ? "採用情報 — よしのり" : onHistory ? "サイト更新履歴 — よしのり" : onPolicy ? "プライバシーポリシー・利用規約・お問い合わせ — よしのり" : onSitemap ? "サイトマップ — よしのり" : on404 ? "404 — よしのり" : baseTitle;
+          if (onLinks || onCareer || onGreeting || onOverview || onRecruit || onHistory || onPolicy || onSitemap || on404) {
             window.scrollTo(0, 0);
           } else if (location.hash && location.hash !== "#top") {
             var target = document.querySelector(location.hash);
