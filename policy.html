@@ -502,6 +502,115 @@
         font-size: 1.08rem; font-weight: 700;
       }
 
+      /* sitemap page */
+      #sitemap { display: none; }
+      body.page-sitemap .hero,
+      body.page-sitemap #profile,
+      body.page-sitemap #top-sns { display: none; }
+      body.page-sitemap #sitemap {
+        display: block;
+        padding-top: clamp(40px, 7vw, 72px);
+      }
+      body.page-sitemap .back-link { display: inline-flex; }
+      body.page-sitemap .bottom-nav-wrap { display: block; }
+      body.page-sitemap .top-nav-wrap { display: none; }
+      .sitemap-card {
+        max-width: 680px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        padding: clamp(24px, 5vw, 40px) clamp(22px, 5vw, 44px); box-shadow: var(--shadow);
+      }
+      .sitemap-lead { margin: 0 0 10px; color: var(--muted); }
+      .sitemap-list { list-style: none; margin: 0; padding: 0; }
+      .sitemap-list > li { border-top: 1px solid var(--line); }
+      .sitemap-link {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        padding: 16px 4px; text-decoration: none; min-height: 64px;
+      }
+      .sitemap-link .sitemap-en {
+        display: block; font-family: "Archivo", sans-serif; font-size: .68rem; font-weight: 600;
+        letter-spacing: .22em; text-transform: uppercase; color: var(--accent);
+      }
+      .sitemap-link .sitemap-name {
+        display: block; font-family: "Shippori Mincho B1", serif;
+        font-size: 1.18rem; font-weight: 700; letter-spacing: .06em; line-height: 1.5;
+        transition: color .2s;
+      }
+      .sitemap-link .sitemap-desc { display: block; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+      .sitemap-link .sitemap-arrow {
+        flex: none; width: 38px; height: 38px; border-radius: 50%;
+        border: 1px solid var(--line); display: grid; place-items: center;
+        color: var(--brand); font-size: 1rem; transition: background .2s, color .2s, border-color .2s;
+      }
+      .sitemap-link:hover .sitemap-name { color: var(--brand); }
+      .sitemap-link:hover .sitemap-arrow { background: var(--brand); border-color: var(--brand); color: #fff; }
+      .sitemap-sub {
+        list-style: none; display: flex; flex-wrap: wrap; gap: 8px;
+        margin: 0 0 18px 14px; padding: 2px 0 2px 18px; border-left: 1px solid var(--line);
+      }
+      .sitemap-sub a {
+        display: inline-flex; align-items: center; min-height: 36px;
+        padding: 4px 14px; border: 1px solid var(--line); border-radius: 999px;
+        font-size: .88rem; font-weight: 500; text-decoration: none;
+        transition: color .2s, border-color .2s, background .2s;
+      }
+      .sitemap-sub a:hover { color: var(--brand); border-color: var(--brand); background: var(--chip); }
+
+      /* 404 page */
+      #notfound { display: none; }
+      body.page-404 .hero,
+      body.page-404 #profile,
+      body.page-404 #top-sns { display: none; }
+      body.page-404 #notfound {
+        display: block;
+        padding-top: clamp(40px, 7vw, 72px);
+      }
+      body.page-404 .back-link { display: inline-flex; }
+      body.page-404 .bottom-nav-wrap { display: block; }
+      body.page-404 .top-nav-wrap { display: none; }
+      .notfound-card {
+        max-width: 680px; margin-inline: auto; text-align: center;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        padding: clamp(36px, 7vw, 64px) clamp(22px, 5vw, 44px); box-shadow: var(--shadow);
+      }
+      .notfound-en {
+        margin: 0; font-family: "Archivo", sans-serif; font-size: .76rem; font-weight: 600;
+        letter-spacing: .3em; text-transform: uppercase; color: var(--accent);
+      }
+      .notfound-code {
+        display: flex; align-items: center; justify-content: center; gap: .1em;
+        margin: 14px 0 10px; font-family: "Archivo", sans-serif; font-weight: 600;
+        font-size: clamp(5rem, 18vw, 8.5rem); line-height: 1; color: var(--brand);
+      }
+      .notfound-zero {
+        position: relative; flex: none; width: .8em; height: .8em;
+        border: .07em solid var(--brand); border-radius: 50%;
+      }
+      .notfound-zero::after {
+        content: ""; position: absolute; left: 7%; right: 7%; top: 50%; height: .065em;
+        background: linear-gradient(90deg, var(--amber), var(--accent));
+        transform: translateY(-50%) rotate(-18deg); border-radius: 999px;
+      }
+      .notfound-title {
+        font-family: "Shippori Mincho B1", serif; font-size: clamp(1.7rem, 5vw, 2.3rem);
+        font-weight: 700; letter-spacing: .08em; line-height: 1.4; margin: 0 0 18px;
+      }
+      .notfound-text { margin: 0 auto; max-width: 32em; color: var(--muted); }
+      .notfound-text + .notfound-text { margin-top: .8em; }
+      .notfound-actions {
+        display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px;
+      }
+      .notfound-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 50px; padding: 10px 26px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        font-weight: 700; font-size: .98rem; text-decoration: none;
+        transition: border-color .2s, color .2s, background .2s;
+      }
+      .notfound-btn:hover { border-color: var(--brand); color: var(--brand); }
+      .notfound-btn-primary { background: var(--brand); border-color: var(--brand); color: var(--bg); }
+      .notfound-btn-primary:hover { background: var(--brand-deep); border-color: var(--brand-deep); color: var(--bg); }
+      .notfound-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
       /* greeting page (loose style, scoped) */
       #greeting {
         --g-burgundy: #6e1423; --g-orange: #f07d18; --g-gold: #e8a33d;
@@ -1105,6 +1214,142 @@
         </div>
       </section>
 
+      <section id="sitemap" class="wrap reveal">
+        <a class="back-link" href="#top"><span aria-hidden="true">←</span>トップへ戻る</a>
+        <div class="sec-head">
+          <span class="en">Sitemap</span>
+          <h2>サイトマップ</h2>
+          <span class="rule" aria-hidden="true"></span>
+        </div>
+        <div class="sitemap-card">
+          <p class="sitemap-lead">このサイトにあるページの一覧です。<br />まあ、こんな感じです。</p>
+          <ul class="sitemap-list">
+            <li>
+              <a class="sitemap-link" href="#top">
+                <span>
+                  <span class="sitemap-en">Top / Profile</span>
+                  <span class="sitemap-name">トップ・プロフィール</span>
+                  <span class="sitemap-desc">名前とか住んでるとことか。</span>
+                </span>
+                <span class="sitemap-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a class="sitemap-link" href="#career">
+                <span>
+                  <span class="sitemap-en">Career</span>
+                  <span class="sitemap-name">経歴</span>
+                  <span class="sitemap-desc">学校とか仕事とか、そういうの。</span>
+                </span>
+                <span class="sitemap-arrow" aria-hidden="true">→</span>
+              </a>
+              <ul class="sitemap-sub">
+                <li><a href="#career">学歴</a></li>
+                <li><a href="#career">職歴</a></li>
+                <li><a href="#career">実績</a></li>
+                <li><a href="#career">資格</a></li>
+                <li><a href="#career">特別教育</a></li>
+              </ul>
+            </li>
+            <li>
+              <a class="sitemap-link" href="#greeting">
+                <span>
+                  <span class="sitemap-en">Greeting</span>
+                  <span class="sitemap-name">ご挨拶</span>
+                  <span class="sitemap-desc">ゆるい自己紹介みたいなやつ。</span>
+                </span>
+                <span class="sitemap-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a class="sitemap-link" href="#history">
+                <span>
+                  <span class="sitemap-en">History</span>
+                  <span class="sitemap-name">サイト更新履歴</span>
+                  <span class="sitemap-desc">このサイトがいつ変わったか。</span>
+                </span>
+                <span class="sitemap-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a class="sitemap-link" href="#links">
+                <span>
+                  <span class="sitemap-en">Links</span>
+                  <span class="sitemap-name">SNSリンク</span>
+                  <span class="sitemap-desc">Instagramとか、そのへんの一覧。</span>
+                </span>
+                <span class="sitemap-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a class="sitemap-link" href="#policy">
+                <span>
+                  <span class="sitemap-en">Privacy</span>
+                  <span class="sitemap-name">プライバシーポリシー</span>
+                  <span class="sitemap-desc">個人情報とかの話。適当です。</span>
+                </span>
+                <span class="sitemap-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a class="sitemap-link" href="#policy">
+                <span>
+                  <span class="sitemap-en">Terms</span>
+                  <span class="sitemap-name">利用規約</span>
+                  <span class="sitemap-desc">写真とか文章とかの話。</span>
+                </span>
+                <span class="sitemap-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a class="sitemap-link" href="#policy">
+                <span>
+                  <span class="sitemap-en">Contact</span>
+                  <span class="sitemap-name">お問い合わせ</span>
+                  <span class="sitemap-desc">何かあったらメールください。</span>
+                </span>
+                <span class="sitemap-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a class="sitemap-link" href="#sitemap" aria-current="page">
+                <span>
+                  <span class="sitemap-en">Sitemap</span>
+                  <span class="sitemap-name">サイトマップ</span>
+                  <span class="sitemap-desc">今見てるやつです。</span>
+                </span>
+                <span class="sitemap-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li>
+              <a class="sitemap-link" href="#404">
+                <span>
+                  <span class="sitemap-en">404 Not Found</span>
+                  <span class="sitemap-name">ページが見つからないやつ</span>
+                  <span class="sitemap-desc">間違えた時に出るやつです。</span>
+                </span>
+                <span class="sitemap-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="notfound" class="wrap reveal" aria-labelledby="notfoundTitle">
+        <a class="back-link" href="#top"><span aria-hidden="true">←</span>トップへ戻る</a>
+        <div class="notfound-card">
+          <p class="notfound-en">404 Not Found</p>
+          <p class="notfound-code" aria-hidden="true"><span>4</span><span class="notfound-zero"></span><span>4</span></p>
+          <h2 id="notfoundTitle" class="notfound-title">あれ、ないです。</h2>
+          <p class="notfound-text">お探しのページは、たぶんありません。<br />消したか、最初からなかったか、URLを間違えたか。そのへんです。</p>
+          <p class="notfound-text">まあ、よくあることです。トップに戻って、ゆるく見ていってください。</p>
+          <div class="notfound-actions">
+            <a class="notfound-btn notfound-btn-primary" href="#top">トップへ戻る</a>
+            <a class="notfound-btn" href="#sitemap">サイトマップを見る</a>
+          </div>
+        </div>
+      </section>
+
       <nav class="wrap inline-nav-wrap bottom-nav-wrap" aria-label="サイトメニュー">
         <div class="menu-panel">
           <a href="#profile" data-nav="profile" class="active" aria-current="page"><span>プロフィール</span><span class="nav-en" aria-hidden="true">Profile</span></a>
@@ -1124,6 +1369,8 @@
           <a href="#policy">利用規約</a>
           <span class="sep" aria-hidden="true">|</span>
           <a href="#policy">お問い合わせ</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="#sitemap">サイトマップ</a>
         </nav>
         <span class="footer-copy">© 2022 yoshinori.0010 All rights reserved.<span class="powered">Powered by <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a> Pages</span></span>
       </div>
@@ -1169,12 +1416,18 @@
           // Privacy, terms and contact share one page (#policy); the old
           // #privacy / #terms / #contact hashes land on that same page too.
           var onPolicy = location.hash === "#policy" || location.hash === "#privacy" || location.hash === "#terms" || location.hash === "#contact";
+          var onSitemap = location.hash === "#sitemap";
+          // #404 shows the not-found page directly; any unknown hash lands there too.
+          var knownHashes = ["", "#top", "#profile", "#career", "#greeting", "#history", "#links", "#policy", "#privacy", "#terms", "#contact", "#sitemap", "#404"];
+          var on404 = location.hash === "#404" || knownHashes.indexOf(location.hash) === -1;
           document.body.classList.toggle("page-links", onLinks);
           document.body.classList.toggle("page-career", onCareer);
           document.body.classList.toggle("page-greeting", onGreeting);
           document.body.classList.toggle("page-history", onHistory);
           document.body.classList.toggle("page-policy", onPolicy);
-          var current = onLinks ? "links" : onCareer ? "career" : onGreeting ? "greeting" : onHistory ? "history" : onPolicy ? "policy" : "profile";
+          document.body.classList.toggle("page-sitemap", onSitemap);
+          document.body.classList.toggle("page-404", on404);
+          var current = onLinks ? "links" : onCareer ? "career" : onGreeting ? "greeting" : onHistory ? "history" : onPolicy ? "policy" : onSitemap ? "sitemap" : on404 ? "404" : "profile";
           document.querySelectorAll("a[data-nav]").forEach(function (a) {
             var isCurrent = a.getAttribute("data-nav") === current;
             a.classList.toggle("active", isCurrent);
@@ -1182,8 +1435,8 @@
             else a.removeAttribute("aria-current");
           });
           setMenu(false);
-          document.title = onLinks ? "SNSリンク — よしのり" : onCareer ? "経歴 — よしのり" : onGreeting ? "ご挨拶 — よしのり" : onHistory ? "サイト更新履歴 — よしのり" : onPolicy ? "プライバシーポリシー・利用規約・お問い合わせ — よしのり" : baseTitle;
-          if (onLinks || onCareer || onGreeting || onHistory || onPolicy) {
+          document.title = onLinks ? "SNSリンク — よしのり" : onCareer ? "経歴 — よしのり" : onGreeting ? "ご挨拶 — よしのり" : onHistory ? "サイト更新履歴 — よしのり" : onPolicy ? "プライバシーポリシー・利用規約・お問い合わせ — よしのり" : onSitemap ? "サイトマップ — よしのり" : on404 ? "404 — よしのり" : baseTitle;
+          if (onLinks || onCareer || onGreeting || onHistory || onPolicy || onSitemap || on404) {
             window.scrollTo(0, 0);
           } else if (location.hash && location.hash !== "#top") {
             var target = document.querySelector(location.hash);
