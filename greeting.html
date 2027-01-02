@@ -499,9 +499,30 @@
         background: var(--navy); color: #dbe3ec;
       }
       .footer-in {
-        display: flex; flex-wrap: wrap; align-items: center; justify-content: center; text-align: center;
-        padding: 34px 0 calc(34px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-        font-size: .86rem;
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; text-align: right;
+        padding: 72px 0 calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        font-family: "Archivo", "Zen Kaku Gothic New", sans-serif;
+        font-size: .86rem; line-height: 1.65; letter-spacing: .04em;
+      }
+      .footer-in .powered {
+        display: block; margin-top: 2px;
+        font-size: .78rem; color: #aebfd2;
+      }
+      .footer-in .powered a {
+        color: inherit;
+        text-decoration: underline;
+        text-decoration-color: rgba(174, 191, 210, .55);
+        text-underline-offset: 3px;
+        transition: color .2s, text-decoration-color .2s;
+      }
+      .footer-in .powered a:hover {
+        color: #fff;
+        text-decoration-color: #fff;
+      }
+      .footer-in .powered a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 2px;
       }
 
       /* Sections are always visible; no scroll-gated hiding. */
@@ -918,7 +939,7 @@
 
     <footer>
       <div class="wrap footer-in">
-        <span>© <span id="footerYear">2027</span> yoshinori.0010</span>
+        <span>© 2022 yoshinori.0010 All rights reserved.<span class="powered">Powered by <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a> Pages</span></span>
       </div>
     </footer>
 
@@ -1075,10 +1096,6 @@
           syncToggle();
           schedule();
         })();
-
-        // Footer year (auto-updates)
-        var footerYear = document.getElementById("footerYear");
-        if (footerYear) footerYear.textContent = new Date().getFullYear();
 
         // Reveal on scroll
         var items = document.querySelectorAll(".reveal");
