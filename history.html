@@ -155,11 +155,13 @@
       body.page-links .bottom-nav-wrap,
       body.page-career .bottom-nav-wrap,
       body.page-greeting .bottom-nav-wrap,
-      body.page-history .bottom-nav-wrap { display: block; }
+      body.page-history .bottom-nav-wrap,
+      body.page-policy .bottom-nav-wrap { display: block; }
       body.page-links .top-nav-wrap,
       body.page-career .top-nav-wrap,
       body.page-greeting .top-nav-wrap,
-      body.page-history .top-nav-wrap { display: none; }
+      body.page-history .top-nav-wrap,
+      body.page-policy .top-nav-wrap { display: none; }
       .menu-panel {
         display: flex; flex-direction: column; gap: 4px; padding: 10px;
         background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
@@ -355,42 +357,55 @@
         transition: color .2s;
       }
       .back-link:hover { color: var(--brand); }
-      #links, #career, #greeting, #history { display: none; }
+      #links, #career, #greeting, #history, #policy { display: none; }
       body.page-links .hero,
       body.page-links #profile,
       body.page-links #career,
       body.page-links #greeting,
       body.page-links #history,
+      body.page-links #policy,
       body.page-links #top-sns,
       body.page-career .hero,
       body.page-career #profile,
       body.page-career #links,
       body.page-career #greeting,
       body.page-career #history,
+      body.page-career #policy,
       body.page-career #top-sns,
       body.page-greeting .hero,
       body.page-greeting #profile,
       body.page-greeting #links,
       body.page-greeting #career,
       body.page-greeting #history,
+      body.page-greeting #policy,
       body.page-greeting #top-sns,
       body.page-history .hero,
       body.page-history #profile,
       body.page-history #links,
       body.page-history #career,
       body.page-history #greeting,
-      body.page-history #top-sns { display: none; }
+      body.page-history #policy,
+      body.page-history #top-sns,
+      body.page-policy .hero,
+      body.page-policy #profile,
+      body.page-policy #links,
+      body.page-policy #career,
+      body.page-policy #greeting,
+      body.page-policy #history,
+      body.page-policy #top-sns { display: none; }
       body.page-links #links,
       body.page-career #career,
       body.page-greeting #greeting,
-      body.page-history #history {
+      body.page-history #history,
+      body.page-policy #policy {
         display: block;
         padding-top: clamp(40px, 7vw, 72px);
       }
       body.page-links .back-link,
       body.page-career .back-link,
       body.page-greeting .back-link,
-      body.page-history .back-link { display: inline-flex; }
+      body.page-history .back-link,
+      body.page-policy .back-link { display: inline-flex; }
       .links { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
       .link-card {
         display: flex; align-items: center; gap: 16px; text-decoration: none;
@@ -453,6 +468,38 @@
         padding: .12em .65em; border: 1px solid var(--brand); border-radius: 999px;
         font-size: .78rem; font-weight: 700; letter-spacing: .14em; color: var(--brand);
         line-height: 1.6;
+      }
+
+      /* privacy / terms / contact: separate blocks on one shared page (#policy) */
+      .policy-block + .policy-block { margin-top: clamp(56px, 9vw, 88px); }
+      .privacy-card {
+        max-width: 680px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        padding: clamp(24px, 5vw, 40px) clamp(22px, 5vw, 44px); box-shadow: var(--shadow);
+      }
+      .privacy-card p { margin: 0; }
+      .privacy-card h3 {
+        font-size: 1rem; font-weight: 700; letter-spacing: .1em;
+        margin: 1.6em 0 .4em;
+      }
+      .privacy-card h3:first-child { margin-top: 0; }
+      .privacy-card p + p { margin-top: .8em; }
+      .privacy-card .policy-date {
+        margin-top: 2em; padding-top: 1em; border-top: 1px solid var(--line);
+        color: var(--muted); font-size: .88rem;
+      }
+      .privacy-card a {
+        overflow-wrap: anywhere;
+        text-decoration: underline;
+        text-decoration-color: color-mix(in srgb, var(--brand) 45%, transparent);
+        text-underline-offset: 3px;
+        transition: color .2s, text-decoration-color .2s;
+      }
+      .privacy-card a:hover { color: var(--brand); text-decoration-color: var(--brand); }
+      .policy-block-privacy h2 { font-size: clamp(1.25rem, 5.4vw, 2.3rem); letter-spacing: .02em; white-space: nowrap; }
+      .contact-card .contact-mail {
+        display: inline-block; margin-top: 1.2em;
+        font-size: 1.08rem; font-weight: 700;
       }
 
       /* greeting page (loose style, scoped) */
@@ -544,11 +591,30 @@
         background: var(--navy); color: #dbe3ec;
       }
       .footer-in {
-        display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; text-align: right;
-        padding: 72px 0 calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        display: flex; flex-direction: column; align-items: center;
+        row-gap: 2px;
+        padding: 22px 0 calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
         font-family: "Archivo", "Zen Kaku Gothic New", sans-serif;
         font-size: .86rem; line-height: 1.65; letter-spacing: .04em;
       }
+      .footer-links {
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+        gap: 4px 14px; text-align: center;
+      }
+      .footer-links a {
+        display: inline-flex; align-items: center; min-height: 40px;
+        color: #dbe3ec; text-decoration: none;
+        text-underline-offset: 4px;
+        transition: color .2s;
+      }
+      .footer-links a:hover { color: #fff; text-decoration: underline; }
+      .footer-links a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 2px;
+      }
+      .footer-links .sep { color: #7e93ab; }
+      .footer-copy { align-self: flex-end; text-align: right; }
       .footer-in .powered {
         display: block; margin-top: 2px;
         font-size: .78rem; color: #aebfd2;
@@ -609,6 +675,7 @@
         .link-card .app-icon svg { width: 26px; height: 26px; }
         .link-card .app-icon.icon-bereal svg { width: 37px; }
         .fact { grid-template-columns: 118px 1fr; gap: 10px; }
+        .footer-links { gap: 4px 10px; font-size: .82rem; }
         header .wrap { width: calc(100% - 24px); }
         .logo { font-size: .95rem; gap: 8px; }
         .logo .mark { width: 24px; height: 24px; }
@@ -997,6 +1064,47 @@
         </div>
       </section>
 
+      <section id="policy" class="wrap reveal">
+        <a class="back-link" href="#top"><span aria-hidden="true">←</span>トップへ戻る</a>
+        <div class="policy-block policy-block-privacy">
+        <div class="sec-head">
+          <span class="en">Privacy</span>
+          <h2>プライバシーポリシー</h2>
+          <span class="rule" aria-hidden="true"></span>
+        </div>
+        <div class="privacy-card">
+          <p>まあ、個人情報とか集めてません。アクセス解析もしてません。たぶん大丈夫です。</p>
+          <p>メールもらったら、返事するのに使います。それだけです。</p>
+          <p class="policy-date">2027年1月2日に、なんとなく決めました。</p>
+        </div>
+        </div>
+
+        <div class="policy-block policy-block-terms">
+        <div class="sec-head">
+          <span class="en">Terms</span>
+          <h2>利用規約</h2>
+          <span class="rule" aria-hidden="true"></span>
+        </div>
+        <div class="privacy-card terms-card">
+          <p>文章とか写真とか、勝手に持っていくのはやめてください。まあ、常識の範囲でお願いします。</p>
+          <p>内容は気分で変わるかもしれません。リンク先のことは、そっちに聞いてください。</p>
+          <p class="policy-date">2027年1月2日に、なんとなく決めました。</p>
+        </div>
+        </div>
+
+        <div class="policy-block policy-block-contact">
+        <div class="sec-head">
+          <span class="en">Contact</span>
+          <h2>お問い合わせ</h2>
+          <span class="rule" aria-hidden="true"></span>
+        </div>
+        <div class="privacy-card contact-card">
+          <p>何かあったら、メールください。返事は……たぶんします。</p>
+          <p><a class="contact-mail" href="mailto:miya@yoshinori-1050.net">miya@yoshinori-1050.net</a></p>
+        </div>
+        </div>
+      </section>
+
       <nav class="wrap inline-nav-wrap bottom-nav-wrap" aria-label="サイトメニュー">
         <div class="menu-panel">
           <a href="#profile" data-nav="profile" class="active" aria-current="page"><span>プロフィール</span><span class="nav-en" aria-hidden="true">Profile</span></a>
@@ -1010,7 +1118,14 @@
 
     <footer>
       <div class="wrap footer-in">
-        <span>© 2022 yoshinori.0010 All rights reserved.<span class="powered">Powered by <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a> Pages</span></span>
+        <nav class="footer-links" aria-label="フッターメニュー">
+          <a href="#policy">プライバシーポリシー</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="#policy">利用規約</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="#policy">お問い合わせ</a>
+        </nav>
+        <span class="footer-copy">© 2022 yoshinori.0010 All rights reserved.<span class="powered">Powered by <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a> Pages</span></span>
       </div>
     </footer>
 
@@ -1051,11 +1166,15 @@
           var onCareer = location.hash === "#career";
           var onGreeting = location.hash === "#greeting";
           var onHistory = location.hash === "#history";
+          // Privacy, terms and contact share one page (#policy); the old
+          // #privacy / #terms / #contact hashes land on that same page too.
+          var onPolicy = location.hash === "#policy" || location.hash === "#privacy" || location.hash === "#terms" || location.hash === "#contact";
           document.body.classList.toggle("page-links", onLinks);
           document.body.classList.toggle("page-career", onCareer);
           document.body.classList.toggle("page-greeting", onGreeting);
           document.body.classList.toggle("page-history", onHistory);
-          var current = onLinks ? "links" : onCareer ? "career" : onGreeting ? "greeting" : onHistory ? "history" : "profile";
+          document.body.classList.toggle("page-policy", onPolicy);
+          var current = onLinks ? "links" : onCareer ? "career" : onGreeting ? "greeting" : onHistory ? "history" : onPolicy ? "policy" : "profile";
           document.querySelectorAll("a[data-nav]").forEach(function (a) {
             var isCurrent = a.getAttribute("data-nav") === current;
             a.classList.toggle("active", isCurrent);
@@ -1063,8 +1182,8 @@
             else a.removeAttribute("aria-current");
           });
           setMenu(false);
-          document.title = onLinks ? "SNSリンク — よしのり" : onCareer ? "経歴 — よしのり" : onGreeting ? "ご挨拶 — よしのり" : onHistory ? "サイト更新履歴 — よしのり" : baseTitle;
-          if (onLinks || onCareer || onGreeting || onHistory) {
+          document.title = onLinks ? "SNSリンク — よしのり" : onCareer ? "経歴 — よしのり" : onGreeting ? "ご挨拶 — よしのり" : onHistory ? "サイト更新履歴 — よしのり" : onPolicy ? "プライバシーポリシー・利用規約・お問い合わせ — よしのり" : baseTitle;
+          if (onLinks || onCareer || onGreeting || onHistory || onPolicy) {
             window.scrollTo(0, 0);
           } else if (location.hash && location.hash !== "#top") {
             var target = document.querySelector(location.hash);
