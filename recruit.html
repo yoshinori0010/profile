@@ -698,8 +698,12 @@
           white-space: nowrap; letter-spacing: .03em;
           font-size: clamp(1.55rem, 7.2vw, 2.3rem);
         }
-        .recruit-row { grid-template-columns: 118px 1fr; }
-        .recruit-row dt { padding: 14px 12px; }
+        .recruit-row { grid-template-columns: 124px minmax(0, 1fr); }
+        .recruit-row dt { padding: 14px 12px; min-width: 0; }
+        .recruit-row dt .en {
+          font-size: .58rem; letter-spacing: .1em;
+          overflow-wrap: anywhere;
+        }
         .recruit-row dd { padding: 14px; }
         .recruit-steps { grid-template-columns: 1fr 1fr; }
         .recruit-steps li:nth-child(2)::after { display: none; }
