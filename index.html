@@ -154,10 +154,12 @@
       .bottom-nav-wrap { display: none; }
       body.page-links .bottom-nav-wrap,
       body.page-career .bottom-nav-wrap,
-      body.page-greeting .bottom-nav-wrap { display: block; }
+      body.page-greeting .bottom-nav-wrap,
+      body.page-history .bottom-nav-wrap { display: block; }
       body.page-links .top-nav-wrap,
       body.page-career .top-nav-wrap,
-      body.page-greeting .top-nav-wrap { display: none; }
+      body.page-greeting .top-nav-wrap,
+      body.page-history .top-nav-wrap { display: none; }
       .menu-panel {
         display: flex; flex-direction: column; gap: 4px; padding: 10px;
         background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
@@ -353,31 +355,42 @@
         transition: color .2s;
       }
       .back-link:hover { color: var(--brand); }
-      #links, #career, #greeting { display: none; }
+      #links, #career, #greeting, #history { display: none; }
       body.page-links .hero,
       body.page-links #profile,
       body.page-links #career,
       body.page-links #greeting,
+      body.page-links #history,
       body.page-links #top-sns,
       body.page-career .hero,
       body.page-career #profile,
       body.page-career #links,
       body.page-career #greeting,
+      body.page-career #history,
       body.page-career #top-sns,
       body.page-greeting .hero,
       body.page-greeting #profile,
       body.page-greeting #links,
       body.page-greeting #career,
-      body.page-greeting #top-sns { display: none; }
+      body.page-greeting #history,
+      body.page-greeting #top-sns,
+      body.page-history .hero,
+      body.page-history #profile,
+      body.page-history #links,
+      body.page-history #career,
+      body.page-history #greeting,
+      body.page-history #top-sns { display: none; }
       body.page-links #links,
       body.page-career #career,
-      body.page-greeting #greeting {
+      body.page-greeting #greeting,
+      body.page-history #history {
         display: block;
         padding-top: clamp(40px, 7vw, 72px);
       }
       body.page-links .back-link,
       body.page-career .back-link,
-      body.page-greeting .back-link { display: inline-flex; }
+      body.page-greeting .back-link,
+      body.page-history .back-link { display: inline-flex; }
       .links { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
       .link-card {
         display: flex; align-items: center; gap: 16px; text-decoration: none;
@@ -409,6 +422,38 @@
         color: var(--brand); font-size: 1rem; transition: background .2s, color .2s, border-color .2s;
       }
       .link-card:hover .arrow { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+      /* site update history */
+      .history-card {
+        max-width: 680px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+        padding: clamp(24px, 5vw, 40px) clamp(22px, 5vw, 44px); box-shadow: var(--shadow);
+      }
+      .history-list { list-style: none; margin: 0; padding: 0 0 0 26px; position: relative; }
+      .history-list::before {
+        content: ""; position: absolute; left: 5px; top: 12px; bottom: 12px; width: 1px; background: var(--line);
+      }
+      .history-list li { position: relative; padding: 0 0 24px; }
+      .history-list li:last-child { padding-bottom: 2px; }
+      .history-list li::before {
+        content: ""; position: absolute; left: -26px; top: 12px; width: 11px; height: 11px;
+        border-radius: 50%; background: var(--surface); border: 2px solid var(--brand);
+      }
+      .history-list li:first-child::before { background: var(--accent); border-color: var(--accent); }
+      .history-list .month {
+        font-family: "Shippori Mincho B1", serif; font-size: 1.28rem; font-weight: 700;
+        letter-spacing: .08em; line-height: 1.5;
+      }
+      .history-list .month-en {
+        display: block; font-family: "Archivo", sans-serif; font-size: .72rem; font-weight: 600;
+        letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin-bottom: 1px;
+      }
+      .history-list .history-note {
+        display: inline-block; vertical-align: .18em; margin-left: .7em;
+        padding: .12em .65em; border: 1px solid var(--brand); border-radius: 999px;
+        font-size: .78rem; font-weight: 700; letter-spacing: .14em; color: var(--brand);
+        line-height: 1.6;
+      }
 
       /* greeting page (loose style, scoped) */
       #greeting {
@@ -583,6 +628,7 @@
           <a href="#profile" data-nav="profile"><span>プロフィール</span><span class="nav-en" aria-hidden="true">Profile</span></a>
           <a href="#career" data-nav="career"><span>経歴</span><span class="nav-en" aria-hidden="true">Career</span></a>
           <a href="#greeting" data-nav="greeting"><span>ご挨拶</span><span class="nav-en" aria-hidden="true">Greeting</span></a>
+          <a href="#history" data-nav="history"><span>サイト更新履歴</span><span class="nav-en" aria-hidden="true">History</span></a>
           <a href="#links" data-nav="links"><span>リンク</span><span class="nav-en" aria-hidden="true">Links</span></a>
         </nav>
       </div>
@@ -747,6 +793,10 @@
                 <span class="when">Special Training</span>
                 <span class="what">フォークリフト運転業務特別教育</span>
               </li>
+              <li>
+                <span class="when">Special Training</span>
+                <span class="what">石綿使用建築物等解体等業務特別教育</span>
+              </li>
             </ol>
           </div>
         </div>
@@ -757,6 +807,7 @@
           <a href="#profile" data-nav="profile" class="active" aria-current="page"><span>プロフィール</span><span class="nav-en" aria-hidden="true">Profile</span></a>
           <a href="#career" data-nav="career"><span>経歴</span><span class="nav-en" aria-hidden="true">Career</span></a>
           <a href="#greeting" data-nav="greeting"><span>ご挨拶</span><span class="nav-en" aria-hidden="true">Greeting</span></a>
+          <a href="#history" data-nav="history"><span>サイト更新履歴</span><span class="nav-en" aria-hidden="true">History</span></a>
           <a href="#links" data-nav="links"><span>リンク</span><span class="nav-en" aria-hidden="true">Links</span></a>
         </div>
       </nav>
@@ -927,11 +978,31 @@
         </div>
       </section>
 
+      <section id="history" class="wrap reveal">
+        <a class="back-link" href="#top"><span aria-hidden="true">←</span>トップへ戻る</a>
+        <div class="sec-head">
+          <span class="en">History</span>
+          <h2>サイト更新履歴</h2>
+          <span class="rule" aria-hidden="true"></span>
+        </div>
+        <div class="history-card">
+          <ol class="history-list">
+            <li><span class="month-en">2027 / 01 / 02</span><span class="month">2027年1月2日</span></li>
+            <li><span class="month-en">2026 / 12 / 27</span><span class="month">2026年12月27日</span><span class="history-note">大幅アップデート</span></li>
+            <li><span class="month-en">2026 / 05 / 25</span><span class="month">2026年5月25日</span><span class="history-note">大幅アップデート</span></li>
+            <li><span class="month-en">2024 / 04 / 03</span><span class="month">2024年4月3日</span></li>
+            <li><span class="month-en">2023 / 08 / 24</span><span class="month">2023年8月24日</span></li>
+            <li><span class="month-en">2022 / 12 / 04</span><span class="month">2022年12月4日</span><span class="history-note">開設日</span></li>
+          </ol>
+        </div>
+      </section>
+
       <nav class="wrap inline-nav-wrap bottom-nav-wrap" aria-label="サイトメニュー">
         <div class="menu-panel">
           <a href="#profile" data-nav="profile" class="active" aria-current="page"><span>プロフィール</span><span class="nav-en" aria-hidden="true">Profile</span></a>
           <a href="#career" data-nav="career"><span>経歴</span><span class="nav-en" aria-hidden="true">Career</span></a>
           <a href="#greeting" data-nav="greeting"><span>ご挨拶</span><span class="nav-en" aria-hidden="true">Greeting</span></a>
+          <a href="#history" data-nav="history"><span>サイト更新履歴</span><span class="nav-en" aria-hidden="true">History</span></a>
           <a href="#links" data-nav="links"><span>リンク</span><span class="nav-en" aria-hidden="true">Links</span></a>
         </div>
       </nav>
@@ -979,10 +1050,12 @@
           var onLinks = location.hash === "#links";
           var onCareer = location.hash === "#career";
           var onGreeting = location.hash === "#greeting";
+          var onHistory = location.hash === "#history";
           document.body.classList.toggle("page-links", onLinks);
           document.body.classList.toggle("page-career", onCareer);
           document.body.classList.toggle("page-greeting", onGreeting);
-          var current = onLinks ? "links" : onCareer ? "career" : onGreeting ? "greeting" : "profile";
+          document.body.classList.toggle("page-history", onHistory);
+          var current = onLinks ? "links" : onCareer ? "career" : onGreeting ? "greeting" : onHistory ? "history" : "profile";
           document.querySelectorAll("a[data-nav]").forEach(function (a) {
             var isCurrent = a.getAttribute("data-nav") === current;
             a.classList.toggle("active", isCurrent);
@@ -990,8 +1063,8 @@
             else a.removeAttribute("aria-current");
           });
           setMenu(false);
-          document.title = onLinks ? "SNSリンク — よしのり" : onCareer ? "経歴 — よしのり" : onGreeting ? "ご挨拶 — よしのり" : baseTitle;
-          if (onLinks || onCareer || onGreeting) {
+          document.title = onLinks ? "SNSリンク — よしのり" : onCareer ? "経歴 — よしのり" : onGreeting ? "ご挨拶 — よしのり" : onHistory ? "サイト更新履歴 — よしのり" : baseTitle;
+          if (onLinks || onCareer || onGreeting || onHistory) {
             window.scrollTo(0, 0);
           } else if (location.hash && location.hash !== "#top") {
             var target = document.querySelector(location.hash);
